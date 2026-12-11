@@ -17,11 +17,12 @@ import androidx.media3.effect.Brightness
 import androidx.media3.effect.Contrast
 import androidx.media3.effect.HslAdjustment
 import androidx.media3.effect.OverlayEffect
+import androidx.media3.effect.OverlaySettings
 import androidx.media3.effect.Presentation
 import androidx.media3.effect.RgbFilter
 import androidx.media3.effect.ScaleAndRotateTransformation
-import androidx.media3.effect.StaticOverlaySettings
 import androidx.media3.effect.TextOverlay
+import androidx.media3.effect.TextureOverlay
 import androidx.media3.transformer.Composition
 import androidx.media3.transformer.EditedMediaItem
 import androidx.media3.transformer.EditedMediaItemSequence
@@ -30,7 +31,6 @@ import com.abdullah.editor.model.ClipItem
 import com.abdullah.editor.model.EditorState
 import com.abdullah.editor.model.FilterPreset
 import com.abdullah.editor.model.TextOverlayConfig
-import com.google.common.collect.ImmutableList
 import kotlin.math.abs
 
 @OptIn(UnstableApi::class)
@@ -140,14 +140,14 @@ object MediaEffectFactory {
             )
         }
 
-        val overlaySettings = StaticOverlaySettings.Builder()
+        val overlaySettings = OverlaySettings.Builder()
             .setBackgroundFrameAnchor(0f, config.position.anchorY)
             .setOverlayFrameAnchor(0f, config.position.anchorY)
             .setAlphaScale(config.alpha.coerceIn(0.1f, 1.0f))
             .build()
 
         val textOverlay = TextOverlay.createStaticTextOverlay(spannable, overlaySettings)
-        return OverlayEffect(ImmutableList.of(textOverlay))
+        return OverlayEffect(listOf<TextureOverlay>(textOverlay))
     }
 
     fun buildMediaItemForClip(clip: ClipItem): MediaItem {
